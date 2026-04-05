@@ -15,7 +15,7 @@ and match history saved in your browser.
 - Room code system for online matches
 
 ## Live Demo
-[Play Now](https://chaitanyaraj28.github.io/tic-tac-toe-arena/)
+[Play Now](https://chaitanyaraj28.github.io/tic-tac-toe/)
 
 ## Built With
 - HTML, CSS, JavaScript (Vanilla)
