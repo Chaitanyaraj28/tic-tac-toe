@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic Tac Toe Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">Play Your Way</p>
+        <h1>Tic Tac Toe Arena</h1>
+        <p class="sub">
+          Same-screen friend, computer bot, or online friend with a room code. Match records stay saved in your browser.
+        </p>
+      </section>
+
+      <section class="layout">
+        <aside class="panel sidebar">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Modes</p>
+              <h2>Choose Match Type</h2>
+            </div>
+          </div>
+
+          <div class="mode-grid" id="mode-grid">
+            <button class="mode-card active" data-mode="local" type="button">
+              <span class="mode-title">Friend Nearby</span>
+              <span class="mode-copy">Two friends on one screen.</span>
+            </button>
+            <button class="mode-card" data-mode="bot" type="button">
+              <span class="mode-title">Computer Bot</span>
+              <span class="mode-copy">Play against the computer.</span>
+            </button>
+            <button class="mode-card" data-mode="online" type="button">
+              <span class="mode-title">Online Friend</span>
+              <span class="mode-copy">Host or join with a room code.</span>
+            </button>
+          </div>
+
+          <form class="player-form" id="player-form">
+            <label class="input-group" for="player-x">
+              <span id="label-player-x">Player X</span>
+              <input id="player-x" name="playerX" type="text" maxlength="20" placeholder="Enter name" required />
+            </label>
+
+            <label class="input-group" for="player-o">
+              <span id="label-player-o">Player O</span>
+              <input id="player-o" name="playerO" type="text" maxlength="20" placeholder="Enter name" required />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary">Save And Start</button>
+              <button type="button" class="ghost" id="reset-board">New Round</button>
+            </div>
+          </form>
+
+          <section class="online-panel hidden" id="online-panel" aria-live="polite">
+            <div class="online-head">
+              <p class="panel-kicker">Online Setup</p>
+              <p class="online-status" id="online-status">Choose host or join to play with a distant friend.</p>
+            </div>
+
+            <div class="presence-box">
+              <span class="presence-dot offline" id="presence-dot" aria-hidden="true"></span>
+              <span class="presence-text" id="presence-text">Friend offline</span>
+            </div>
+
+            <label class="input-group" for="first-turn">
+              <span>Who starts first</span>
+              <select id="first-turn">
+                <option value="X">Host starts</option>
+                <option value="O">Guest starts</option>
+                <option value="random">Random</option>
+              </select>
+            </label>
+
+            <div class="online-actions">
+              <button type="button" class="primary alt" id="host-room">Host Room</button>
+              <button type="button" class="ghost" id="join-room">Join Room</button>
+            </div>
+
+            <label class="input-group" for="room-code">
+              <span>Room Code</span>
+              <div class="room-row">
+                <input id="room-code" type="text" maxlength="10" placeholder="Enter or generate code" />
+                <button type="button" class="ghost small" id="copy-room">Copy</button>
+              </div>
+            </label>
+          </section>
+
+          <div class="scoreboard">
+            <article class="score-card accent-x">
+              <p class="score-label" id="score-label-x">Player X</p>
+              <p class="score-value" id="wins-x">0 wins</p>
+              <p class="score-meta" id="role-x">Symbol X</p>
+            </article>
+
+            <article class="score-card accent-o">
+              <p class="score-label" id="score-label-o">Player O</p>
+              <p class="score-value" id="wins-o">0 wins</p>
+              <p class="score-meta" id="role-o">Symbol O</p>
+            </article>
+
+            <article class="score-card accent-draw">
+              <p class="score-label">Draws</p>
+              <p class="score-value" id="draw-count">0 draws</p>
+              <p class="score-meta" id="match-count">0 recorded matches</p>
+            </article>
+          </div>
+
+          <div class="footer-actions">
+            <button type="button" class="ghost wide" id="clear-history">Clear Saved Records</button>
+          </div>
+        </aside>
+
+        <section class="panel board-panel">
+          <div class="panel-header split">
+            <div>
+              <p class="panel-kicker">Current Match</p>
+              <h2 id="mode-heading">Friend Nearby</h2>
+            </div>
+            <span class="pill" id="mode-pill">Local</span>
+          </div>
+
+          <p class="status" id="status">Enter player names and start the game.</p>
+
+          <div class="board" role="grid" aria-label="Tic Tac Toe board">
+            <button class="cell" data-cell="0" aria-label="Cell 1"></button>
+            <button class="cell" data-cell="1" aria-label="Cell 2"></button>
+            <button class="cell" data-cell="2" aria-label="Cell 3"></button>
+            <button class="cell" data-cell="3" aria-label="Cell 4"></button>
+            <button class="cell" data-cell="4" aria-label="Cell 5"></button>
+            <button class="cell" data-cell="5" aria-label="Cell 6"></button>
+            <button class="cell" data-cell="6" aria-label="Cell 7"></button>
+            <button class="cell" data-cell="7" aria-label="Cell 8"></button>
+            <button class="cell" data-cell="8" aria-label="Cell 9"></button>
+          </div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Saved Data</p>
+              <h2>Recent Matches</h2>
+            </div>
+          </div>
+          <ul class="history-list" id="history-list">
+            <li class="empty-state">No matches recorded yet.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
